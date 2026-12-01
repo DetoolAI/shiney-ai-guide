@@ -42,7 +42,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
   );
 };
 
-const SitePreview = () => {
+const FrozenHairPreview = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [soundOn, setSoundOn] = useState(false);
 
@@ -56,41 +56,62 @@ const SitePreview = () => {
   };
 
   return (
-    <section className="py-16 md:py-20 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-center text-primary font-bold tracking-wide text-sm md:text-base mb-3">A site we built</p>
-          <h2 className="text-3xl md:text-5xl font-black text-gray-900 text-center mb-3">Crème de la Crème Nails</h2>
-          <p className="text-center text-gray-500 text-lg mb-8">New York City</p>
-          <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-black">
-            <video
-              ref={videoRef}
-              className="w-full aspect-video object-cover bg-black"
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/examples/creme-de-la-creme.jpg"
-              preload="metadata"
-            >
-              <source src="/videos/creme-de-la-creme-scroll.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div className="mt-4 text-center">
-            <button
-              type="button"
-              onClick={toggleSound}
-              className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white text-gray-800 text-sm font-semibold px-4 py-2 hover:bg-gray-50"
-            >
-              {soundOn ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              {soundOn ? "Sound off" : "Sound on"}
-            </button>
-          </div>
-        </div>
+    <figure>
+      <h3 className="text-2xl md:text-4xl font-black text-gray-900 text-center mb-2">Frozen Hair</h3>
+      <p className="text-center text-gray-500 text-lg mb-5">Queens, New York</p>
+      <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-black">
+        <video
+          ref={videoRef}
+          className="w-full aspect-video object-cover bg-black"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/examples/frozen-hair.jpg"
+          preload="metadata"
+        >
+          <source src="/videos/frozen-hair-preview.mp4" type="video/mp4" />
+        </video>
       </div>
-    </section>
+      <div className="mt-4 text-center">
+        <button
+          type="button"
+          onClick={toggleSound}
+          className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white text-gray-800 text-sm font-semibold px-4 py-2 hover:bg-gray-50"
+        >
+          {soundOn ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          {soundOn ? "Sound off" : "Sound on"}
+        </button>
+      </div>
+    </figure>
   );
 };
+
+const SitePreview = () => (
+  <section className="py-16 md:py-20 bg-white">
+    <div className="container mx-auto px-4">
+      <div className="max-w-4xl mx-auto space-y-14">
+        <p className="text-center text-primary font-bold tracking-wide text-sm md:text-base">Sites we built</p>
+        <figure>
+          <h2 className="text-3xl md:text-5xl font-black text-gray-900 text-center mb-2">Crème de la Crème Nails</h2>
+          <p className="text-center text-gray-500 text-lg mb-5">New York City</p>
+          <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg bg-black">
+            <video
+              className="w-full aspect-video bg-black"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/examples/creme-walkthrough.jpg"
+            >
+              <source src="/videos/creme-de-la-creme-preview.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </figure>
+        <FrozenHairPreview />
+      </div>
+    </div>
+  </section>
+);
 
 const WebsiteOnly = () => (
   <div className="min-h-screen bg-white">
