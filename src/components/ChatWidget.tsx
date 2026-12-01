@@ -5,8 +5,8 @@ const GHL_WIDGET_ID = "6a468ccbeacf7e67b98a7347";
 const GHL_LOADER_SRC = "https://widgets.leadconnectorhq.com/loader.js";
 const GHL_RESOURCES_URL = "https://widgets.leadconnectorhq.com/chat-widget/loader.js";
 
-/** Pages with phone/SMS opt-in forms — GHL chat widget must not load here */
-const EXCLUDED_PATHS = ["/contact", "/client-onboard-form"];
+/** Pages where the chat popup covers the only action, or a phone/SMS form. */
+const EXCLUDED_PATHS = ["/contact", "/client-onboard-form", "/website"];
 
 const ChatWidget = () => {
   const { pathname } = useLocation();

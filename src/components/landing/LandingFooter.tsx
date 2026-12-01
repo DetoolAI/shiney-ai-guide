@@ -2,9 +2,10 @@ import { Link } from "react-router-dom";
 import { Mail, Instagram, Youtube, Phone, MapPin } from "lucide-react";
 import DetoolLogo from "@/components/DetoolLogo";
 import BookCallLink from "@/components/BookCallLink";
-import { BUSINESS_NAME, BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_ADDRESS } from "@/lib/constants";
+import { BUSINESS_NAME, BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_ADDRESS, type PlanId } from "@/lib/constants";
 
-const LandingFooter = () => {
+const LandingFooter = ({ plan = "full" }: { plan?: PlanId }) => {
+  const checkoutLabel = plan === "website" ? "Get my website — $99/mo" : "Get started - $297/mo";
   return (
     <footer className="bg-white border-t border-gray-200 pt-12 pb-8">
       <div className="container mx-auto px-4">
@@ -46,7 +47,7 @@ const LandingFooter = () => {
               <Link to="/about" className="block hover:text-primary transition-colors">About</Link>
               <Link to="/blog" className="block hover:text-primary transition-colors">Blog</Link>
               <Link to="/contact" className="block hover:text-primary transition-colors">Contact</Link>
-              <BookCallLink className="block hover:text-primary transition-colors">Get started - $297/mo</BookCallLink>
+              <BookCallLink plan={plan} className="block hover:text-primary transition-colors">{checkoutLabel}</BookCallLink>
               <Link to="/privacy" className="block hover:text-primary transition-colors">Privacy</Link>
               <Link to="/terms" className="block hover:text-primary transition-colors">Terms</Link>
             </div>
@@ -76,8 +77,8 @@ const LandingFooter = () => {
                 </p>
               )}
             </div>
-            <BookCallLink className="inline-block mt-4 text-sm font-bold text-primary hover:text-primary/80">
-              Get started - $297/mo →
+            <BookCallLink plan={plan} className="inline-block mt-4 text-sm font-bold text-primary hover:text-primary/80">
+              {checkoutLabel} →
             </BookCallLink>
           </div>
         </div>

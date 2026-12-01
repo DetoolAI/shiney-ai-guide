@@ -66,6 +66,7 @@ const Header = () => {
   const { pathname } = useLocation();
 
   const isActive = (path: string) => pathname === path;
+  const onWebsitePlan = pathname === "/website";
 
   const closeDropdowns = () => {
     setProductsOpen(false);
@@ -105,8 +106,11 @@ const Header = () => {
             <a href="https://app.detool.ai" className="font-semibold text-base text-gray-800 hover:text-primary transition-colors">
               Log In
             </a>
-            <BookCallLink className="inline-flex items-center justify-center rounded-lg px-7 py-3 text-base font-bold bg-primary hover:bg-primary/90 shadow-md text-white">
-              Get started - $297/mo
+            <BookCallLink
+              plan={onWebsitePlan ? "website" : "full"}
+              className="inline-flex items-center justify-center rounded-lg px-7 py-3 text-base font-bold bg-primary hover:bg-primary/90 shadow-md text-white"
+            >
+              {onWebsitePlan ? "Get my website — $99/mo" : "Get started - $297/mo"}
             </BookCallLink>
           </div>
 
@@ -133,8 +137,12 @@ const Header = () => {
             ))}
             <hr className="border-gray-200 my-1" />
             <a href="https://app.detool.ai" onClick={() => setOpen(false)} className="font-semibold text-gray-800">Log In</a>
-            <BookCallLink className="inline-flex items-center justify-center rounded-lg w-full font-bold mt-2 py-3 bg-primary hover:bg-primary/90 text-white" onClick={() => setOpen(false)}>
-              Get started - $297/mo
+            <BookCallLink
+              plan={onWebsitePlan ? "website" : "full"}
+              className="inline-flex items-center justify-center rounded-lg w-full font-bold mt-2 py-3 bg-primary hover:bg-primary/90 text-white"
+              onClick={() => setOpen(false)}
+            >
+              {onWebsitePlan ? "Get my website — $99/mo" : "Get started - $297/mo"}
             </BookCallLink>
           </div>
         )}
